@@ -191,10 +191,11 @@ in
         "pm.max_spare_servers" = lib.mkForce 5;
       };
 
-      phpOptions = ''
-        upload_max_filesize = 150M
-        post_max_size = 200M
-      '';
+      phpOptions = {
+        upload_max_filesize = "150M";
+        post_max_size = "200M";
+        "session.upload_progress.enabled" = 0;
+      };
     };
 
   services.nginx.virtualHosts.${config.services.mediawiki.nginx.hostName} = {
